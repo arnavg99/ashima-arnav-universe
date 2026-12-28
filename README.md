@@ -1,24 +1,21 @@
-# Our Little Universe: backend setup (Supabase)
+# Our Little Universe
 
-1. Go to supabase.com, make a free account, then New project.
-2. Open SQL Editor and run these files one by one, in order:
-   - 01_schema.sql
-   - 02_storage.sql
-   - 04_open_when_defaults.sql (optional)
-3. Authentication > Sign In / Providers > turn OFF "Allow new users to sign up".
-4. Authentication > Users > Add user: Arnav's email and password (tick Auto confirm).
-5. In 03_add_users.sql replace ARNAV_EMAIL_HERE with that email and run it.
-6. Project Settings > API: copy the Project URL and the anon public key into config.js.
-   NEVER use the service_role key in config.js.
-7. Upload index.html and config.js together to Netlify or Vercel (or any host with HTTPS).
-8. Open the site, press Enter Our Universe, and sign in.
+A private romantic memory website for two: photos, videos, voice notes, letters, timeline, music, games and a night sky of memories.
 
-## Inviting Ashima
-Create her user in Authentication > Users, then run the Ashima block in 03_add_users.sql.
-She signs in with her own email and password. Her drafts stay private from Arnav and vice versa.
+## Files
+- `index.html`: the whole website (frontend)
+- `config.js`: Supabase URL, anon key and your special date
+- `backend/`: SQL files and setup guide for Supabase (database, security, storage)
 
-## Security notes
-- Every table and the "universe" bucket are locked by Row Level Security.
-  Only people listed in the profiles table can read or write anything.
-- The anon key is public by design; RLS is what keeps your data safe.
-- Use strong passwords, and keep sign-ups switched off.
+## Put it online with GitHub Pages
+1. Repo > Settings > Pages > Source: "Deploy from a branch" > Branch: `main` / root > Save.
+2. After a minute your site is live at `https://YOUR-USERNAME.github.io/REPO-NAME/`.
+
+## Connect the backend
+Follow `backend/README.md`, then paste your Project URL and anon key into `config.js`.
+Without Supabase the site still works and saves on that device only.
+
+## Security
+- Never put the `service_role` key anywhere in this repo.
+- Keep the repo **Private** if you can (GitHub Pages for private repos needs a paid plan; otherwise use Netlify or Vercel).
+- Your data is protected by Row Level Security in Supabase, not by hiding the anon key.
